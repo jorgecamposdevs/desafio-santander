@@ -1,0 +1,18 @@
+services:
+  server:
+    entrypoint:
+      - "sh"
+      - "-c"
+      - "java -cp app:app/lib/* com.inova.register.RegisterApplication"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATA_MONGODB_URI=mongodb://mongo-register:27017/managementApi?retryWrites=true&w=majority
+    depends_on:
+      - db
+  db:
+    image: "mongo"
+    container_name: mongo-register
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/db:/data/db

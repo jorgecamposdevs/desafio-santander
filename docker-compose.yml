@@ -1,0 +1,9 @@
+services:
+  server:
+    build: .
+    container_name: register-api
+    volumes:
+      - ./tmp:/app/tmp
+      - ./log:/app/log
+    ports:
+      - '8080:8080'
