@@ -48,6 +48,12 @@ public class DomainsExamsController {
 
     @GetMapping("/search")
     public ResponseEntity<List<DomainsExamsEntity>> searchByName(@RequestParam(required = true, value = "name") String name) {
-        return new ResponseEntity<>(domainsExamsService.searchByName(name), HttpStatus.OK);
+        List<DomainsExamsEntity> list = domainsExamsService.searchByName(name);
+
+        if (list.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+
+        return new ResponseEntity<>(list, HttpStatus.OK);
     }
 }
