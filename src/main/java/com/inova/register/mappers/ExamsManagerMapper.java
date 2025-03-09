@@ -20,6 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ExamsManagerMapper {
 
+    private final IdGeneratorUtils  idGeneratorUtils;
+
 
     public PatientExamEntity convertPatientsExamsRequestDTOToPatientExamEntity(PatientsExamsRequestDTO patientsExamsRequestDTO) {
         List<ExamsListEntity> list = new ArrayList<>();
@@ -29,7 +31,7 @@ public class ExamsManagerMapper {
         patientExamEntity.setGenre(patientsExamsRequestDTO.getGenre());
         patientExamEntity.setCreatedAt(convertUTCBrazilianFormat(String.valueOf(Instant.now())));
         patientExamEntity.setPatientId(IdGeneratorUtils.generateNumericId(8));
-        patientExamEntity.setAccessNumber(IdGeneratorUtils.generateNumericId(12));
+        patientExamEntity.setAccessNumber(idGeneratorUtils.getNextSequence());
 
         for (ExamsListRequestDTO examsListRequestDTO : patientsExamsRequestDTO.getExams()) {
             ExamsListEntity examsListEntity = new ExamsListEntity();
