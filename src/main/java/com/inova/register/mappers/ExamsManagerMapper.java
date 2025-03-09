@@ -5,8 +5,8 @@ import com.inova.register.dtos.requests.PatientsExamsRequestDTO;
 import com.inova.register.entities.ExamsListEntity;
 import com.inova.register.entities.PatientExamEntity;
 import com.inova.register.enums.TimeZoneEnum;
+import com.inova.register.utils.IdGeneratorUtils;
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -20,7 +20,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ExamsManagerMapper {
 
-    private ModelMapper modelMapper;
 
     public PatientExamEntity convertPatientsExamsRequestDTOToPatientExamEntity(PatientsExamsRequestDTO patientsExamsRequestDTO) {
         List<ExamsListEntity> list = new ArrayList<>();
@@ -29,6 +28,8 @@ public class ExamsManagerMapper {
         patientExamEntity.setDateBirth(patientsExamsRequestDTO.getDateBirth());
         patientExamEntity.setGenre(patientsExamsRequestDTO.getGenre());
         patientExamEntity.setCreatedAt(convertUTCBrazilianFormat(String.valueOf(Instant.now())));
+        patientExamEntity.setPatientId(IdGeneratorUtils.generateNumericId(8));
+        patientExamEntity.setAccessNumber(IdGeneratorUtils.generateNumericId(12));
 
         for (ExamsListRequestDTO examsListRequestDTO : patientsExamsRequestDTO.getExams()) {
             ExamsListEntity examsListEntity = new ExamsListEntity();
