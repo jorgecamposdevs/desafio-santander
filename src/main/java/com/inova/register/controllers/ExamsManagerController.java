@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import java.util.List;
 import java.util.Optional;
 
 
@@ -37,8 +38,10 @@ public class ExamsManagerController {
 
     @GetMapping
     public ResponseEntity<Page<PatientExamEntity>> getAllWithPagination(@RequestParam(defaultValue = "0") int page,
-                                                                        @RequestParam(defaultValue = "10") int size) {
-        return new ResponseEntity<>(examsManagerService.getAllWithPagination(page, size), HttpStatus.OK);
+                                                                        @RequestParam(defaultValue = "10") int size,
+                                                                        @RequestParam(required = false, value = "sortFields") List<String> sortFields,
+                                                                        @RequestParam List<String> sortDirections) {
+        return new ResponseEntity<>(examsManagerService.getAllWithPagination(page, size, sortFields, sortDirections), HttpStatus.OK);
     }
 
     @PutMapping("/{id}")
