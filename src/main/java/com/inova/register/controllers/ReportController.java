@@ -1,5 +1,6 @@
 package com.inova.register.controllers;
 
+import com.inova.register.dtos.responses.ResumesExamsResponseDTO;
 import com.inova.register.services.ExamsManagerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -25,5 +26,10 @@ public class ReportController {
     public ResponseEntity<Map<LocalDate, Long>> getReports(@RequestParam (required = true, value = "month") @DateTimeFormat(pattern = "MM-yyyy") YearMonth month) {
         return new ResponseEntity<>(examsManagerService.getExamsByDay(month), HttpStatus.OK);
 
+    }
+
+    @GetMapping("/resumes-exams")
+    public ResponseEntity<ResumesExamsResponseDTO> getResumes(@RequestParam(name = "month") @DateTimeFormat(pattern = "MM-yyyy") YearMonth month) {
+        return new ResponseEntity<>(examsManagerService.getResumesExams(month), HttpStatus.OK);
     }
 }

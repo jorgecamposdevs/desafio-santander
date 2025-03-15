@@ -1,5 +1,6 @@
 package com.inova.register.services.impl;
 
+import com.inova.register.dtos.responses.ResumesExamsResponseDTO;
 import com.inova.register.entities.PatientExamEntity;
 import com.inova.register.repositories.PatientExamRepository;
 import com.inova.register.services.ExamsManagerService;
@@ -73,5 +74,27 @@ public class ExamsManagerServiceImpl implements ExamsManagerService {
                         Map.Entry::getKey,
                         Collectors.summingLong(Map.Entry::getValue)
                 ));
+    }
+
+    @Override
+    public ResumesExamsResponseDTO getResumesExams(YearMonth month) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm");
+
+        Map<LocalDate, Long> examsDay = patientExamRepository.findAll().stream()
+                .map(r -> Map.entry(
+                        LocalDateTime.parse(r.getCreatedAt(), formatter).toLocalDate(),
+                        r.getExams().size()
+                ))
+                .filter(entry -> YearMonth.from(entry.getKey()).equals(month))
+                .collect(Collectors.groupingBy(
+                        Map.Entry::getKey,
+                        Collectors.summingLong(Map.Entry::getValue)
+                ));
+
+        long totalExams = examsDay.values().stream().mapToLong(Long::longValue).sum();
+        int totalDaysWithExams = examsDay.size();
+        double media = totalDaysWithExams == 0 ? 0.0 : (double) totalExams / totalDaysWithExams;
+
+        return new ResumesExamsResponseDTO(totalDaysWithExams, totalExams, media, examsDay);
     }
 }

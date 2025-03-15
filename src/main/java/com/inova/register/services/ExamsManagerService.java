@@ -1,5 +1,6 @@
 package com.inova.register.services;
 
+import com.inova.register.dtos.responses.ResumesExamsResponseDTO;
 import com.inova.register.entities.PatientExamEntity;
 import org.springframework.data.domain.Page;
 
@@ -20,4 +21,6 @@ public interface ExamsManagerService {
     Optional<PatientExamEntity> findById(String id);
 
     Map<LocalDate, Long> getExamsByDay(YearMonth month);
+
+    ResumesExamsResponseDTO getResumesExams(YearMonth month);
 }
