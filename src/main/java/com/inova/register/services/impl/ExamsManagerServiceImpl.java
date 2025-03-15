@@ -10,8 +10,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -51,5 +57,21 @@ public class ExamsManagerServiceImpl implements ExamsManagerService {
     @Override
     public Optional<PatientExamEntity> findById(String id) {
         return patientExamRepository.findById(id);
+    }
+
+    @Override
+    public Map<LocalDate, Long> getExamsByDay(YearMonth month) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy - HH:mm");
+
+        return patientExamRepository.findAll().stream()
+                .map(r -> Map.entry(
+                        LocalDateTime.parse(r.getCreatedAt(), formatter).toLocalDate(),
+                        r.getExams().size()
+                ))
+                .filter(entry -> YearMonth.from(entry.getKey()).equals(month))
+                .collect(Collectors.groupingBy(
+                        Map.Entry::getKey,
+                        Collectors.summingLong(Map.Entry::getValue)
+                ));
     }
 }
