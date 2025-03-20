@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -34,5 +35,19 @@ public class DomainsExamsServiceImpl implements DomainsExamsService {
     @Override
     public List<DomainsExamsEntity> searchByName(String name) {
         return domainsExamsRepository.searchByName(name);
+    }
+
+    @Override
+    public Optional<DomainsExamsEntity> searchByValue(String value) {
+        value = formatValue(value);
+        return domainsExamsRepository.searchByValue(value);
+    }
+
+    private String formatValue(String value) {
+        if (value == null) return null;
+        if (value.matches("^\\d$")) {
+            return "0" + value;
+        }
+        return value;
     }
 }

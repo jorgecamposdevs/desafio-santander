@@ -100,4 +100,23 @@ public class DomainsExamsController {
 
         return new ResponseEntity<>(list, HttpStatus.OK);
     }
+
+    @Operation(
+            summary = "Buscar domínios de exames pelo código do exame",
+            description = "Retorna a lista de domínios de exames que contenham o nome informado (busca parcial e case-insensitive)"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Domínios encontrados com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Parâmetro de busca inválido"),
+            @ApiResponse(responseCode = "500", description = "Erro interno no servidor")
+    })
+
+    @GetMapping("/search-by-value")
+    public ResponseEntity<DomainsExamsEntity> searchByValue(@RequestParam(required = true, value = "value") String value) {
+        return domainsExamsService.searchByValue(value)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity
+                        .noContent()
+                        .build());
+    }
 }
