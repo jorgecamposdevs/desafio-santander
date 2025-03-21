@@ -23,4 +23,6 @@ public class PatientExamEntity {
     private String genre;
     private String createdAt;
     private List<ExamsListEntity> exams;
+
+    private String keySearch;
 }

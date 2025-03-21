@@ -9,6 +9,7 @@ import com.inova.register.utils.IdGeneratorUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.text.Normalizer;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -33,6 +34,11 @@ public class ExamsManagerMapper {
         patientExamEntity.setPatientId(IdGeneratorUtils.generateNumericId(8));
         patientExamEntity.setAccessNumber(idGeneratorUtils.getNextSequence());
 
+        String result = remove(patientsExamsRequestDTO.getName() +
+                patientsExamsRequestDTO.getDateBirth()).replaceAll("\\s+", "").toLowerCase();
+
+        patientExamEntity.setKeySearch(result);
+
         for (ExamsListRequestDTO examsListRequestDTO : patientsExamsRequestDTO.getExams()) {
             ExamsListEntity examsListEntity = new ExamsListEntity();
             examsListEntity.setName(examsListRequestDTO.getName());
@@ -50,4 +56,12 @@ public class ExamsManagerMapper {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeZoneEnum.AMERICA_SAO_PAULO.getPatterns());
         return zonedDateTime.format(formatter);
     }
+
+
+    public static String remove(String input) {
+        if (input == null) return null;
+        return Normalizer.normalize(input, Normalizer.Form.NFD)
+                .replaceAll("\\p{InCombiningDiacriticalMarks}", "");
+    }
+
 }
